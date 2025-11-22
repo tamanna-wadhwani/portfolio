@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tamanna Wadhwani Portfolio</title>
+  <meta name="theme-color" content="#0b0b0b" />
+  <style>
+    :root{
+      --bg:#070707;
+      --panel:#0f0f0f;
+      --muted:#9a9a9a;
+      --text:#efefef;
+      --accent:#dcdcdc;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --max-width:1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg), #070707 40%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      gap:24px;
+      min-height:100vh;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:linear-gradient(180deg,var(--panel), rgba(255,255,255,0.02));
+      border-radius:var(--radius);
+      padding:26px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      position:relative;
+      min-height:420px;
+    }
+
+    .avatar{
+      width:84px;
+      height:84px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#1a1a1a,#0c0c0c);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:28px;
+      color:var(--accent);
+      margin-bottom:16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    .name{
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .meta{
+      font-size:13px;
+      color:var(--muted);
+      margin-top:6px;
+      line-height:1.45;
+    }
+
+    .contact{
+      margin-top:16px;
+      padding-top:14px;
+      border-top:1px solid rgba(255,255,255,0.03);
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .chip{
+      background: var(--glass);
+      padding:8px 10px;
+      border-radius:10px;
+      display:inline-block;
+      font-size:13px;
+      color:var(--accent);
+    }
+
+    h4.section{
+      margin:20px 0 10px 0;
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:1px;
+    }
+
+    .skills-list, .langs-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .skill{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      padding:6px 8px;
+      border-radius:8px;
+      font-size:13px;
+      color:var(--accent);
+    }
+
+    .side-qual{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    /* MAIN */
+    .main{
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border-radius:var(--radius);
+      padding:26px;
+      min-height:420px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.55);
+    }
+
+    .top-row{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:flex-start;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+    }
+    .title h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.3px;
+    }
+    .title p{
+      margin:6px 0 0 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .summary{
+      margin-top:18px;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.01), transparent);
+      padding:14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .section-block{
+      margin-top:20px;
+    }
+
+    .edu-item, .project-item{
+      padding:14px;
+      border-radius:10px;
+      background: rgba(255,255,255,0.01);
+      border:1px solid rgba(255,255,255,0.02);
+      margin-bottom:12px;
+    }
+
+    .edu-head{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+    .edu-head b{font-size:14px}
+    .edu-meta{font-size:13px;color:var(--muted)}
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .tags{
+      margin-top:8px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .tag{
+      font-size:12px;
+      color:var(--muted);
+      border-radius:8px;
+      padding:6px 8px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .footer-note{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* Responsive */
+    @media (max-width:880px){
+      .container{grid-template-columns: 1fr; padding:0}
+      body{padding:18px}
+      .sidebar{order:2}
+      .main{order:1}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted); font-size:13px}
+    a.resume-link{
+      color:var(--accent);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,255,255,0.04);
+      padding-bottom:2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Sidebar with contact and skills">
+      <div class="avatar" aria-hidden="true">TW</div>
+      <div class="name">Tamanna Wadhwani</div>
+      <div class="meta">Second-year B.Tech - Computer Science & Technology<br>
+        SNDT - Usha Mittal Institute of Technology · SGPA 8.32 
+      </div>
+
+      <div class="contact">
+        <div><span class="chip">DOB:</span> 14.10.2006</div>
+        <div><span class="chip">Email:</span> tamannatw14@gmail.com</div>
+        <div style="margin-top:6px;">
+          <a class="resume-link" href="/Tamanna resume sy.pdf" target="_blank" rel="noopener">View full resume</a>
+        </div>
+      </div>
+
+      <h4 class="section">Skills</h4>
+      <div class="skills-list" aria-label="Skills list">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">C++</div>
+        <div class="skill">OOPS</div>
+        <div class="skill">Android Studio</div>
+        <div class="skill">IOT</div>
+        <div class="skill">Canva</div>
+        <div class="skill">Marketing</div>
+        <div class="skill">Accounts & Finance</div>
+        <div class="skill">DSA (learning)</div>
+      </div>
+
+      <h4 class="section">Languages</h4>
+      <div class="langs-list">
+        <div class="skill">English</div>
+        <div class="skill">Hindi</div>
+        <div class="skill">Sindhi</div>
+        <div class="skill">Marathi</div>
+        <div class="skill">Spanish (learning)</div>
+      </div>
+
+      <h4 class="section">Strengths</h4>
+      <div class="side-qual">
+        Decisive · Team Collaboration · Confident · Great convincing skills · Excellent communication · Strong interpersonal skills
+      </div>
+
+      <h4 class="section">Extra-Curriculum</h4>
+      <div class="side-qual">
+        UMIT Student Council - Selective representative (2025–26)<br>
+        Class representative - 2024–2025<br>
+        Led student initiatives, hosted college events, collaborated with sponsors, artists and faculty.
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main" aria-label="Main content">
+      <div class="top-row">
+        <div class="title">
+          <h1>Tamanna Wadhwani</h1>
+        </div>
+        <div style="text-align:right">
+          <div class="muted">Open to internships · Projects · Collaborations</div>
+        </div>
+      </div>
+
+      <div class="summary" aria-label="Professional summary">
+        I am a second-year B.Tech student in Computer Science and Technology with strong problem-solving skills and a passion for applying theory to real-world challenges. Eager to gain hands-on experience and grow in a dynamic engineering environment.
+      </div>
+
+      <section class="section-block" aria-labelledby="education">
+        <h3 id="education" style="margin:0;color:var(--accent)">Education</h3>
+
+        <div class="edu-item">
+          <div class="edu-head">
+            <div>
+              <b>Bachelor of Technology (CST)</b><br>
+              <span class="muted">SNDT - Usha Mittal Institute of Technology</span>
+            </div>
+            <div class="edu-meta">Sept 2024 – Present · SGPA 8.32</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="projects">
+        <h3 id="projects" style="margin:0;color:var(--accent)">Projects</h3>
+
+        <div class="projects-grid" style="margin-top:12px;">
+          <div class="project-item">
+            <b>CUSTOMER CHURN PREDICTION MODEL (Telecom) - In progress</b>
+            <div class="muted" style="margin-top:6px">Using machine learning techniques and CNNs to extract patterns from customer usage, service, and behavioral data to improve churn prediction accuracy and provide actionable insights.</div>
+            <div class="tags">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">CNN</span>
+              <span class="tag">Data Analysis</span>
+            </div>
+          </div>
+
+          <div class="project-item">
+            <b>TIJORI SYNC - Expense Tracker App</b>
+            <div class="muted" style="margin-top:6px">Android Studio app with secure login, dashboard to track income, expenses, savings, and two additional pages for improved UX.</div>
+            <div class="tags">
+              <span class="tag">Android</span>
+              <span class="tag">Java</span>
+              <span class="tag">UX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="more">
+        <h3 id="more" style="margin:0;color:var(--accent)">Other highlights</h3>
+
+        <div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <b>Inherent Skills</b>
+            <div class="muted" style="margin-top:6px">Analytical Thinking · Adaptability · Decision Making · Team Collaboration · Leadership · Communication</div>
+          </div>
+
+          <div style="flex:1;min-width:220px">
+            <b>Weaknesses</b>
+            <div class="muted" style="margin-top:6px">Perfectionist tendencies · Stubbornness</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <div>Available for internships & project work</div>
+        <div class="muted">Last updated: 2025</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
